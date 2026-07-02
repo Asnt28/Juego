@@ -1,0 +1,446 @@
+/* ========== ESTILOS GLOBALES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========== CONTENEDOR PRINCIPAL ========== */
+.game-wrapper {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1);
+  max-width: 750px;
+  width: 95%;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+header {
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #f7971e, #ffd200);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  margin-bottom: 2px;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ========== MARCADOR ========== */
+.score-board {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 15px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  flex-wrap: wrap;
+  gap: 5px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.score-board span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-board strong {
+  font-size: 1.3rem;
+  color: #FFD700;
+  min-width: 30px;
+}
+
+.sound-btn {
+  background: none;
+  border: 2px solid rgba(255,255,255,0.2);
+  color: white;
+  font-size: 1.2rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sound-btn:hover {
+  background: rgba(255,255,255,0.1);
+  transform: scale(1.1);
+}
+
+.sound-btn.muted {
+  opacity: 0.4;
+  border-color: #f44336;
+}
+
+/* ========== ÁREA DEL JUEGO ========== */
+.game-container {
+  display: flex;
+  justify-content: center;
+  margin: 5px auto;
+}
+
+.anime {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: 220px;
+  background: linear-gradient(180deg, #1a2a6c, #b21f1f, #fdbb2d);
+  background-size: 100% 100%;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.anime.pausado {
+  opacity: 0.7;
+  border-color: #FFD700;
+}
+
+.anime.game-over {
+  border-color: #f44336;
+  box-shadow: 0 0 30px rgba(244, 67, 54, 0.3);
+}
+
+/* ========== SUELO ========== */
+#suelo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, #5a8f3c, #2d4f1e);
+  border-top: 3px solid #1a3a10;
+  z-index: 0;
+}
+
+/* ========== JUGADOR ========== */
+#dibujo {
+  position: absolute;
+  bottom: 12px;
+  left: 50px;
+  height: 60px;
+  width: auto;
+  z-index: 2;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+  transition: transform 0.1s;
+}
+
+#dibujo.jump {
+  animation: jump 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+#dibujo.invencible {
+  animation: invencible 0.3s infinite;
+}
+
+@keyframes jump {
+  0% { bottom: 12px; transform: scale(1); }
+  30% { bottom: 150px; transform: scale(1.1); }
+  50% { bottom: 160px; transform: scale(1.15); }
+  70% { bottom: 150px; transform: scale(1.1); }
+  100% { bottom: 12px; transform: scale(1); }
+}
+
+@keyframes invencible {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ========== OBSTÁCULO ========== */
+#piedra {
+  position: absolute;
+  bottom: 12px;
+  right: -40px;
+  width: 35px;
+  height: 35px;
+  background: radial-gradient(circle at 30% 30%, #a0522d, #3a1d08);
+  border-radius: 50%;
+  box-shadow: inset -5px -5px 15px #1a0a02, 0 5px 20px rgba(0,0,0,0.4);
+  z-index: 1;
+  animation: moveObstacle 2.5s linear infinite;
+}
+
+#piedra.obstacle-fast {
+  animation-duration: 1.5s !important;
+}
+
+#piedra.obstacle-medium {
+  animation-duration: 2s !important;
+}
+
+@keyframes moveObstacle {
+  0% { right: -40px; transform: rotate(0deg); }
+  100% { right: calc(100% + 40px); transform: rotate(360deg); }
+}
+
+/* ========== INDICADOR DE COMBO ========== */
+.combo-indicator {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 5;
+  background: rgba(0,0,0,0.5);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.combo-indicator.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.combo-indicator.bonus {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+  animation: comboPulse 0.5s ease;
+}
+
+@keyframes comboPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+/* ========== MENSAJE BONUS ========== */
+.bonus-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+  transition: none;
+}
+
+.bonus-message.show {
+  animation: bonusPop 1s ease forwards;
+}
+
+@keyframes bonusPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5) translateY(-50px); }
+}
+
+/* ========== PARTÍCULAS ========== */
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  animation: particleFly 0.8s ease-out forwards;
+}
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0);
+  }
+}
+
+/* ========== CONTROLES ========== */
+#controles {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px 0 10px 0;
+}
+
+#controles button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#btnSaltar {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #1a1a2e;
+}
+
+#btnSaltar:hover:not(:disabled) {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(247, 151, 30, 0.5);
+}
+
+#btnSaltar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#btnReiniciar {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+  color: white;
+}
+
+#btnReiniciar:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(244, 67, 54, 0.4);
+}
+
+#btnPausa {
+  background: linear-gradient(135deg, #4CAF50, #388E3C);
+  color: white;
+}
+
+#btnPausa:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+/* ========== ESTADO ========== */
+#status {
+  margin-top: 10px;
+  font-size: 1rem;
+  padding: 10px 15px;
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+#status.game-over {
+  background: rgba(244, 67, 54, 0.2);
+  border: 2px solid #f44336;
+}
+
+#status.pausado {
+  background: rgba(255, 215, 0, 0.1);
+  border: 2px solid #FFD700;
+}
+
+/* ========== ESTADÍSTICAS ========== */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.stats span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stats strong {
+  color: #FFD700;
+  font-size: 1rem;
+  min-width: 30px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 650px) {
+  .game-wrapper {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .anime {
+    height: 180px;
+  }
+
+  #dibujo {
+    height: 45px;
+    left: 30px;
+  }
+
+  #piedra {
+    width: 28px;
+    height: 28px;
+    bottom: 12px;
+  }
+
+  .score-board {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .score-board strong {
+    font-size: 1rem;
+  }
+
+  #controles button {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+  }
+
+  .stats {
+    gap: 15px;
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  @keyframes jump {
+    0% { bottom: 12px; }
+    30% { bottom: 120px; }
+    50% { bottom: 130px; }
+    70% { bottom: 120px; }
+    100% { bottom: 12px; }
+  }
+
+  .bonus-message {
+    font-size: 1.8rem;
+  }
+}

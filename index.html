@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Saltar - POO</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <header>
+      <h1>🎮 Salta el Obstáculo</h1>
+      <p class="subtitle">Programación Orientada a Objetos</p>
+    </header>
+    
+    <div class="score-board">
+      <span>🏆 Puntuación: <strong id="puntuacion">0</strong></span>
+      <span>🎯 Récord: <strong id="record">0</strong></span>
+      <span>⚡ Nivel: <strong id="nivel">1</strong></span>
+      <span>🔊 <button id="btnSonido" class="sound-btn">🔊</button></span>
+    </div>
+
+    <div class="game-container">
+      <div class="anime" id="gameArea">
+        <img id="dibujo" src="HOLA.gif" alt="Jugador" />
+        <div id="piedra"></div>
+        <div id="suelo"></div>
+        
+        <!-- Indicadores de estado -->
+        <div id="indicadorCombo" class="combo-indicator">🔥 Combo x1</div>
+        <div id="mensajeBonus" class="bonus-message"></div>
+      </div>
+    </div>
+
+    <div id="controles">
+      <button id="btnSaltar">⬆ Saltar</button>
+      <button id="btnReiniciar">🔄 Reiniciar</button>
+      <button id="btnPausa">⏸️ Pausa</button>
+    </div>
+
+    <p id="status">Presiona <strong>Espacio</strong> o haz clic en <strong>Saltar</strong></p>
+    
+    <div class="stats">
+      <span>💨 Saltos: <strong id="saltosTotales">0</strong></span>
+      <span>⏱️ Tiempo: <strong id="tiempoJuego">0s</strong></span>
+    </div>
+  </div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="prog.js"></script>
+</body>
+</html>
